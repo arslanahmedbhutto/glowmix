@@ -10,8 +10,12 @@ Rotate tiles, mix coloured light and light up every lantern in the night sky.</p
   <img alt="HTML5" src="https://img.shields.io/badge/HTML5-Canvas_2D-e34f26">
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES_modules-f7df1e">
   <img alt="Size" src="https://img.shields.io/badge/build-~95_KB-brightgreen">
-  <img alt="Platform" src="https://img.shields.io/badge/platform-CrazyGames-7b4fe0">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-web_%7C_mobile-7b4fe0">
   <img alt="Levels" src="https://img.shields.io/badge/levels-150_%2B_daily-ff7eb6">
+</p>
+
+<p align="center">
+  <a href="https://arslanahmedbhutto.github.io/glowmix/"><b>▶ Play Glowmix in your browser</b></a>
 </p>
 
 ---
@@ -115,7 +119,7 @@ glowmix/
 - **Light evaluation:** a union-find over connected pipe ends groups the tiles into networks. Each network's colour is the additive RGB mix of its crystals.
 - **Rendering:** stone tiles and scenery are pre-drawn once to offscreen canvases. Glow effects use additive blending, and all animation is framerate-independent.
 
-## 🏁 CrazyGames integration
+## 🏁 Web-portal SDK integration (CrazyGames)
 
 - SDK v3:
   - loading and gameplay start/stop events
@@ -127,7 +131,7 @@ glowmix/
   - a midgame ad on "Next level", from level 4
   - rewarded hint and skip-level buttons
   - a banner on the level-select screen
-- **Uploading:** the Developer Portal does not accept zip files. Upload the files directly with `index.html` at the top level. The simplest way is a flat copy: all `src/*.js` files next to `index.html`, with the script tag changed to `src="game.js"`.
+- The SDK is only used on crazygames.com and on localhost. On any other host, such as GitHub Pages, the game skips the SDK and starts instantly, saving progress to localStorage.
 
 ## 📄 License
 

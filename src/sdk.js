@@ -9,7 +9,10 @@ export const SDK = {
   get active() { return this.env === 'crazygames' || this.env === 'local'; },
 
   async init() {
-    if (!this.sdk) return;
+    // Only talk to the SDK on CrazyGames or a local dev server; elsewhere (e.g. GitHub Pages) start instantly.
+    const h = location.hostname;
+    const onCG = h === 'crazygames.com' || h.endsWith('.crazygames.com') || h === 'localhost' || h === '127.0.0.1' || /[?&]useLocalSdk=true/.test(location.search);
+    if (!this.sdk || !onCG) return;
     try {
       await Promise.race([this.sdk.init(), timeout(9000)]);
       this.env = this.sdk.environment || 'none';
