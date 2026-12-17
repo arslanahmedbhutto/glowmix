@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>Glowmix</title>
+  <!-- CrazyGames SDK v3: load before game code -->
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+  <style>
+    html, body {
+      margin: 0; height: 100%; overflow: hidden; background: #0a0d22;
+      -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+      -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    }
+    /* CrazyGames app safe areas (use the CG variables, not env()) */
+    body {
+      box-sizing: border-box;
+      padding: var(--safe-area-inset-top, 0px) var(--safe-area-inset-right, 0px) var(--safe-area-inset-bottom, 0px) var(--safe-area-inset-left, 0px);
+    }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #banner { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="banner"></div>
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
